@@ -21,6 +21,12 @@ This repository provides a public, cached data source for cryptocurrency market 
 - `prices.json`: light file for the widget: `{"t":unix,"p":{"bitcoin":[price,24h%,rank,"BTC","Bitcoin"]}}`.
 - Made by `scripts/update-markets.js`, one CoinGecko call per run. Optional secret `COINGECKO_DEMO_KEY` (Demo key) avoids 429 from shared GitHub IPs; it works without it.
 
+### Japanese yen snapshot
+
+`docs/jpy.json` is independent of the USD files. It uses a single optional request for JPY in the same scheduled workflow, without the USD key, retries or additional deploys. No phone calls the GitHub API. The snapshot includes a currency marker, a build time `t` and rows `p` ordered by market cap, each containing the ID, symbol, name, JPY price, quote timestamp and 24-hour JPY percentage change (nullable). Times are Unix seconds. Use the individual quote timestamps for freshness. The file is retained on errors. Run `node scripts/test-jpy.js` for offline tests.
+
+Data provided by [CoinGecko](https://www.coingecko.com/en/api).
+
 ### URLs
 
 - **API Data**: https://martaGonz.github.io/crypto-data/crypto-data.json
