@@ -250,6 +250,10 @@ jobs:
         continue-on-error: true
         run: node scripts/update-jpy.js
 
+      - name: Refresh USD reference rates for fiat display
+        continue-on-error: true
+        run: node scripts/update-fiat.js
+
       - name: Commit and push if changed
         run: |
           git config --local user.email "action@github.com"

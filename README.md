@@ -21,6 +21,12 @@ This repository provides a public, cached data source for cryptocurrency market 
 - `prices.json`: light file for the widget: `{"t":unix,"p":{"bitcoin":[price,24h%,rank,"BTC","Bitcoin"]}}`.
 - Made by `scripts/update-markets.js`, one CoinGecko call per run. Optional secret `COINGECKO_DEMO_KEY` (Demo key) avoids 429 from shared GitHub IPs; it works without it.
 
+### Fiat reference rates
+
+`docs/fiat-usd.json` contains the USD conversion rates used by the international app. A single Frankfurter request refreshes the whole table every six hours using the existing workflow. The file retains the last successful snapshot after an error. Each quote carries its source date. Crypton converts USD values locally, including historical charts, at that reference rate.
+
+Source: [Frankfurter](https://frankfurter.dev/). Run `node --test scripts/test-fiat.js` for offline tests.
+
 ### Japanese yen snapshot
 
 `docs/jpy.json` is independent of the USD files. It uses a single optional request for JPY in the same scheduled workflow, without the USD key, retries or additional deploys. No phone calls the GitHub API. The snapshot includes a currency marker, a build time `t` and rows `p` ordered by market cap, each containing the ID, symbol, name, JPY price, quote timestamp and 24-hour JPY percentage change (nullable). Times are Unix seconds. Use the individual quote timestamps for freshness. The file is retained on errors. Run `node scripts/test-jpy.js` for offline tests.
